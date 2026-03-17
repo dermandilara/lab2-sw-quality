@@ -1,13 +1,33 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+import java.util.ArrayList;
+import java.util.HashMap;
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+public class Main {
+
+    public static void main(String[] args) {
+
+        HashMap<String, ArrayList<SWSystem>> systems = SWSystemData.getAllSystems();
+
+        ArrayList<SWSystem> webSystems = systems.get("Web");
+
+        SWSystem shopSphere = webSystems.get(0);
+
+        for (QualityDimension d : shopSphere.getDimensions()) {
+            for (Criterion c : d.getCriteria()) {
+
+                if (c.getName().equals("Functional Completeness Ratio")) c.setMeasuredValue(94);
+                if (c.getName().equals("Functional Correctness Ratio")) c.setMeasuredValue(91);
+
+                if (c.getName().equals("Availability Ratio")) c.setMeasuredValue(99.2);
+                if (c.getName().equals("Defect Density")) c.setMeasuredValue(2.1);
+
+                if (c.getName().equals("Response Time")) c.setMeasuredValue(220);
+                if (c.getName().equals("CPU Utilisation Ratio")) c.setMeasuredValue(38);
+
+                if (c.getName().equals("Test Coverage Ratio")) c.setMeasuredValue(72);
+                if (c.getName().equals("Cyclomatic Complexity")) c.setMeasuredValue(8.5);
+            }
+        }
+
+        shopSphere.printReport();
+    }
 }
